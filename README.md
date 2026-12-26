@@ -1,41 +1,149 @@
-# Traffic Sign Recognition System Using CNN
+# 🚦 Traffic Sign Recognition System Using Deep Learning
 
-Interactive web showcase built from the **NIET Deep Learning Project Report (CSE-AI-V, Session 2025–26)**.
+### Deep Learning | Computer Vision | Image Classification
 
-## Project Credits
-- **Title:** Traffic Sign Recognition System Using CNN
-- **Institution:** Noida Institute of Engineering and Technology (NIET), Greater Noida
-- **Department:** Computer Science & Engineering (AI) — Semester V, Section B
-- **Submission Date:** November, 2025
-- **Faculty Guide:** Dr. Kumod Kumar Gupta (Assistant Professor)
-- **Team Members:**
-  1. Harshita Singh (`2301331520080`)
-  2. Krishna Mishra (`2301331520100`)
-  3. Garvit Pathak (`2301331520071`)
+## 📌 Project Overview
 
-## Key Highlights
-- **94% Test Accuracy** on **50,000+ labeled GTSRB images** across **43 classes**
-- **Interactive CNN Architecture Explorer** (Conv2D, MaxPooling, Flatten, Dense/Dropout, Softmax)
-- **Interactive Vision & Preprocessing Lab**: live `32×32` resizing, normalization readout, rotation/zoom/blur/noise/brightness sliders, custom photo upload, and simulated Softmax walkthrough *(browser simulation — no live Python/TF backend required)*
-- **Results & Illustrative Training Curves** (Accuracy / Loss toggle)
-- **Hyperparameter Tuning Hub** & IEEE/APA Reference switcher with one-click copy
+The Traffic Sign Recognition System is a Deep Learning-based project designed to identify and classify traffic signs from images.
 
-## How to Run Locally
-This is a 100% static website (no `npm install` or build step required):
+The system uses image classification techniques to recognize different traffic sign categories. It aims to demonstrate how computer vision and deep learning can contribute to intelligent transportation systems and road safety applications.
 
-1. **Direct open:** Double-click `index.html` in any modern browser.
-2. **Optional local server:**
-   - Python: `python -m http.server 8080` → open `http://localhost:8080`
-   - VS Code: Use the **Live Server** extension on `index.html`
+## 🎯 Project Objectives
 
-## Folder Structure
+- Develop an automated traffic sign recognition system.
+- Apply deep learning techniques to image classification.
+- Identify different traffic sign categories from input images.
+- Explore computer vision applications in intelligent transportation.
+- Demonstrate the practical use of image-based machine learning.
+
+## ✨ Key Features
+
+- **Image Classification:** Identifies traffic sign categories from input images.
+- **Deep Learning:** Uses a trained deep learning model for recognition.
+- **Image Processing:** Processes input images before prediction.
+- **Prediction Output:** Displays the recognized traffic sign category.
+- **Computer Vision:** Applies image classification techniques to transportation-related problems.
+
+## 🧠 Working Methodology
+
+1. Collect traffic sign image data.
+2. Preprocess and prepare the images.
+3. Resize and normalize images as required.
+4. Split data into training and testing sets.
+5. Train the deep learning model.
+6. Evaluate model performance.
+7. Predict traffic sign categories from input images.
+
+## 🏗️ Project Workflow
+
 ```text
-traffic-sign-recognition-cnn/
-├── index.html
-├── styles.css
-├── app.js
-├── README.md
-└── assets/
-    ├── hero-road.jpg
-    └── edge-hardware.jpg
+       Traffic Sign Dataset
+                |
+                v
+         Image Preprocessing
+                |
+                v
+          Image Resizing
+                |
+                v
+          Dataset Splitting
+                |
+                v
+        Deep Learning Model
+                |
+                v
+          Model Training
+                |
+                v
+        Model Evaluation
+                |
+                v
+        Traffic Sign Prediction
+                |
+                v
+          Classification Output
 ```
+
+## 🛠️ Technology Stack
+
+- **Programming Language:** Python
+- **Domain:** Deep Learning and Computer Vision
+- **Libraries:** [Add actual libraries used]
+- **Model Architecture:** [Add actual model architecture]
+- **Development Environment:** [Google Colab / Jupyter Notebook / VS Code]
+
+## 📊 Model Evaluation
+
+The trained model is evaluated using the project's test dataset.
+
+Evaluation metrics can include:
+
+- Accuracy
+- Precision
+- Recall
+- F1-score
+- Confusion Matrix
+
+*Add your actual evaluation results after verifying them from your model output.*
+
+## 🚀 Installation and Execution
+
+### 1. Clone the Repository
+
+```bash
+git clone YOUR_REPOSITORY_URL
+```
+
+### 2. Navigate to the Project Directory
+
+```bash
+cd Traffic-sign-recognition-System
+```
+
+### 3. Install Dependencies
+
+Install the libraries required by the project:
+
+```bash
+pip install -r requirements.txt
+```
+
+### 4. Run the Project
+
+Open the project notebook or application using the appropriate development environment and execute the code.
+
+## 📸 Project Screenshots
+
+Add screenshots demonstrating:
+
+- Traffic sign input images
+- Image preprocessing
+- Model training results
+- Prediction outputs
+- Model evaluation
+
+## 🔮 Future Enhancements
+
+- Real-time traffic sign detection using camera input.
+- Improved recognition under different lighting conditions.
+- Integration with intelligent transportation systems.
+- Support for additional traffic sign categories.
+- Deployment through a user-friendly web application.
+
+## ⚠️ Disclaimer
+
+This project is developed for educational and research purposes. It is not intended to replace certified traffic safety systems.
+
+## 👩‍💻 Developer
+
+**Harshita Singh**
+
+B.Tech – Computer Science and Engineering (Artificial Intelligence)
+
+Noida Institute of Engineering and Technology
+
+[GitHub Profile](https://github.com/Harshita-singh2020)
+
+---
+
+⭐ If you find this project interesting, feel free to explore the repository!
