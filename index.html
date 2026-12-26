@@ -1,0 +1,912 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Traffic Sign Recognition System Using CNN | NIET Deep Learning Project</title>
+  <meta name="description" content="Interactive showcase for the NIET Deep Learning project report: Traffic Sign Recognition System Using CNN on the GTSRB dataset achieving 94% test accuracy." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <!-- Sticky Navigation -->
+  <header class="site-header" id="siteHeader">
+    <div class="container nav-inner">
+      <a href="#top" class="brand" aria-label="Traffic Sign Recognition System Home">
+        <svg class="brand-mark" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+          <polygon points="12.5,3 27.5,3 37,12.5 37,27.5 27.5,37 12.5,37 3,27.5 3,12.5" fill="#DC2626" stroke="#FFFFFF" stroke-width="2.2" />
+          <rect x="11" y="11" width="18" height="18" rx="4" fill="none" stroke="rgba(255,255,255,0.85)" stroke-width="1.6" stroke-dasharray="3 2" />
+          <circle cx="20" cy="20" r="4" fill="#FFFFFF" />
+        </svg>
+        <div class="brand-text">
+          <span class="brand-title">TSR · CNN</span>
+          <span class="brand-sub">NIET · CSE-AI-V</span>
+        </div>
+      </a>
+
+      <nav aria-label="Primary Navigation">
+        <ul class="nav-links" id="navLinks">
+          <li><a href="#overview">Overview</a></li>
+          <li><a href="#pipeline">Dataset</a></li>
+          <li><a href="#architecture">Architecture</a></li>
+          <li><a href="#lab">Interactive Lab</a></li>
+          <li><a href="#results">Results</a></li>
+          <li><a href="#tuning">Tuning</a></li>
+          <li><a href="#future">Future Work</a></li>
+          <li><a href="#team">Team</a></li>
+        </ul>
+      </nav>
+
+      <a href="#lab" class="nav-cta">
+        Try Vision Lab
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+      </a>
+
+      <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation menu" aria-expanded="false">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <!-- Hero Section -->
+    <section class="hero" id="top">
+      <div class="container">
+        <div class="hero-grid">
+          <div>
+            <div class="eyebrow">
+              <span class="eyebrow-dot" aria-hidden="true"></span>
+              NIET Greater Noida · Deep Learning (CSE-AI-V) · 2025–26
+            </div>
+            <h1>
+              Traffic Sign Recognition <span class="accent">System Using CNN</span>
+            </h1>
+            <p class="hero-lead">
+              An automated deep learning system designed to detect and classify 43 categories of real-world road signs using Convolutional Neural Networks on the GTSRB dataset—supporting safer driver assistance and autonomous transportation.
+            </p>
+            <div class="hero-actions">
+              <a href="#lab" class="btn btn-primary">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M3 7V5a2 2 0 0 1 2-2h2M17 3h2a2 2 0 0 1 2 2v2M21 17v2a2 2 0 0 1-2 2h-2M7 21H5a2 2 0 0 1-2-2v-2"/></svg>
+                Explore Interactive Lab
+              </a>
+              <a href="#architecture" class="btn btn-ghost">View CNN Architecture</a>
+            </div>
+            <div class="hero-meta-line">
+              <span><strong>Team:</strong> Harshita Singh · Krishna Mishra · Garvit Pathak</span>
+              <span><strong>Guide:</strong> Dr. Kumod Kumar Gupta</span>
+              <span><strong>Submitted:</strong> November 2025</span>
+            </div>
+          </div>
+
+          <div class="hero-visual-wrap">
+            <div class="hero-frame" id="heroFrame">
+              <img src="assets/hero-road.jpg" alt="European urban dusk roadway featuring a red octagonal STOP sign and a circular 50 speed limit sign" />
+              <div class="hero-frame-shade"></div>
+
+              <!-- Illustrative CV Detection Overlays locked to 16:9 image coordinates -->
+              <div class="det-box det-stop" aria-hidden="true">
+                <span class="det-label below">STOP · Class 14</span>
+              </div>
+              <div class="det-box det-speed" aria-hidden="true">
+                <span class="det-label">Speed 50 · Class 2</span>
+              </div>
+
+              <div class="hero-frame-bar">
+                <span>Illustrative scene · 32×32 ROI crop → CNN classifier</span>
+                <button type="button" class="hero-frame-toggle" id="toggleBoxesBtn">Hide Boxes</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- KPI Strip -->
+        <div class="kpi-strip">
+          <div class="kpi-card highlight">
+            <div class="kpi-value" data-count="94" data-suffix="%">94%</div>
+            <div class="kpi-label">Test Dataset Accuracy</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-value" data-count="50000" data-suffix="+" data-format="comma">50,000+</div>
+            <div class="kpi-label">GTSRB Labeled Images</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-value" data-count="43">43</div>
+            <div class="kpi-label">Traffic Sign Classes</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-value">32×32</div>
+            <div class="kpi-label">Normalized Input Pixels</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-value">15 Ep</div>
+            <div class="kpi-label">Adam · Batch Size 32</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 1: Abstract, Motivation & Objectives -->
+    <section class="section" id="overview">
+      <div class="container">
+        <div class="section-header reveal">
+          <div class="section-tag">01 · Abstract &amp; Introduction</div>
+          <h2 class="section-title">Why Automated Traffic Sign Recognition Matters</h2>
+          <p class="section-desc">
+            Moving from error-prone manual feature extraction to end-to-end Convolutional Neural Networks that understand shapes, colors, and symbols directly from road imagery.
+          </p>
+        </div>
+
+        <div class="overview-grid">
+          <article class="abstract-card reveal">
+            <h3>Project Abstract</h3>
+            <p>
+              Traffic Sign Recognition (TSR) plays a major role in autonomous vehicles and intelligent transportation systems. The objective of this project is to detect and classify traffic signs automatically using <strong>Convolutional Neural Networks (CNNs)</strong>.
+            </p>
+            <p>
+              A dataset of <strong>50,000+ labeled images from GTSRB</strong> was used, and preprocessing such as <strong>resizing (32×32)</strong>, <strong>normalization</strong>, and <strong>data augmentation</strong> was performed. The CNN model achieved <strong>94% accuracy</strong> on the test dataset—performing strongly on signs like Stop, Speed Limit, and No Entry, with minor misclassifications under poor lighting.
+            </p>
+            <p>
+              These results demonstrate how deep learning can significantly enhance road safety and real-time sign recognition accuracy.
+            </p>
+            <div class="keyword-list" aria-label="Project keywords">
+              <span class="pill pill-blue">CNN</span>
+              <span class="pill pill-blue">Deep Learning</span>
+              <span class="pill pill-red">Traffic Sign Recognition</span>
+              <span class="pill pill-green">GTSRB</span>
+              <span class="pill pill-amber">Image Classification</span>
+            </div>
+          </article>
+
+          <div class="motivation-stack">
+            <div class="card card-hover reveal">
+              <div class="icon-head">
+                <div class="icon-badge blue" aria-hidden="true">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/></svg>
+                </div>
+                <h3>Background &amp; Motivation</h3>
+              </div>
+              <p>
+                With rapidly increasing traffic, human drivers frequently miss critical signs due to distraction, fatigue, poor visibility, or bad weather. Automated CNN-based recognition assists drivers in real time and lays the foundation for autonomous navigation.
+              </p>
+            </div>
+
+            <div class="card card-hover reveal">
+              <div class="icon-head">
+                <div class="icon-badge red" aria-hidden="true">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0Z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+                </div>
+                <h3>Problem Definition</h3>
+              </div>
+              <p>
+                Traditional machine learning required manual feature extraction and struggled in real time or poor lighting. A robust CNN learns spatial features automatically to handle brightness variation, rotation, motion blur, and partial occlusion.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div class="objectives-grid reveal">
+          <div class="obj-card">
+            <span class="obj-num">OBJ 01</span>
+            <p>Collect and preprocess real-world traffic sign images from a reliable dataset (GTSRB).</p>
+          </div>
+          <div class="obj-card">
+            <span class="obj-num">OBJ 02</span>
+            <p>Design and train a CNN model capable of classifying traffic signs into their correct categories.</p>
+          </div>
+          <div class="obj-card">
+            <span class="obj-num">OBJ 03</span>
+            <p>Evaluate model performance using accuracy, precision, recall, loss, and confusion matrix.</p>
+          </div>
+          <div class="obj-card">
+            <span class="obj-num">OBJ 04</span>
+            <p>Improve generalization using data augmentation and hyperparameter tuning.</p>
+          </div>
+          <div class="obj-card">
+            <span class="obj-num">OBJ 05</span>
+            <p>Build the foundation for real-time traffic sign detection using live camera input.</p>
+          </div>
+        </div>
+
+        <div class="scope-course-grid reveal">
+          <div class="card">
+            <div class="icon-head">
+              <div class="icon-badge amber" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg>
+              </div>
+              <h4>Project Scope</h4>
+            </div>
+            <p>
+              This project centers on multi-class traffic sign classification using GTSRB—covering dataset analysis, preprocessing, CNN design, evaluation, and documentation. Future extensions include real-time webcam prediction, OpenCV integration, and deployment on edge hardware such as Raspberry Pi or Jetson Nano.
+            </p>
+          </div>
+
+          <div class="card">
+            <div class="icon-head">
+              <div class="icon-badge green" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
+              </div>
+              <h4>Deep Learning Course Relevance (CSE-AI-V)</h4>
+            </div>
+            <div class="course-tags">
+              <div class="course-tag"><strong>Neural Networks &amp; Backprop</strong><span>Used during model training</span></div>
+              <div class="course-tag"><strong>CNN (Module 2)</strong><span>Applied to image recognition</span></div>
+              <div class="course-tag"><strong>Evaluation Metrics</strong><span>Accuracy, loss &amp; confusion matrix</span></div>
+              <div class="course-tag"><strong>Preprocessing &amp; Tuning</strong><span>Enhances model generalization</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 2: Literature Review Timeline -->
+    <section class="section section-alt" id="literature">
+      <div class="container">
+        <div class="section-header reveal">
+          <div class="section-tag">02 · Literature Review</div>
+          <h2 class="section-title">Evolution of Image &amp; Sign Recognition</h2>
+          <p class="section-desc">
+            Key milestones cited in the report that motivated adopting a CNN architecture over handcrafted vision descriptors.
+          </p>
+        </div>
+
+        <div class="timeline-grid reveal">
+          <article class="timeline-item">
+            <span class="timeline-year">Pre-Deep Learning</span>
+            <h4>HOG &amp; Edge Detection</h4>
+            <p>Relied on handcrafted gradients and contour cues for sign localization and matching.</p>
+            <span class="timeline-note">Limited under lighting &amp; angle shifts</span>
+          </article>
+
+          <article class="timeline-item">
+            <span class="timeline-year">1998</span>
+            <h4>LeNet-5</h4>
+            <p>Pioneering convolutional neural network demonstrating gradient-based learning for visual recognition.</p>
+            <span class="timeline-note">LeCun et al.</span>
+          </article>
+
+          <article class="timeline-item">
+            <span class="timeline-year">2012</span>
+            <h4>AlexNet</h4>
+            <p>Sparked a breakthrough using ReLU non-linearity, dropout regularization, and GPU acceleration.</p>
+            <span class="timeline-note">Krizhevsky et al.</span>
+          </article>
+
+          <article class="timeline-item">
+            <span class="timeline-year">Deep Architectures</span>
+            <h4>VGGNet &amp; ResNet</h4>
+            <p>Pushed accuracy further with deeper convolutional stacks and residual skip connections.</p>
+            <span class="timeline-note">He et al. (2016)</span>
+          </article>
+
+          <article class="timeline-item featured">
+            <span class="timeline-year">Our Project · 2025</span>
+            <h4>GTSRB CNN Model</h4>
+            <p>Automatically extracts color, shape, and symbol features directly from 32×32 sign images with high accuracy.</p>
+            <span class="timeline-note">94% test accuracy · scalable</span>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 3: Dataset, Sign Gallery & Preprocessing -->
+    <section class="section" id="pipeline">
+      <div class="container">
+        <div class="section-header reveal">
+          <div class="section-tag">03 · Dataset &amp; Implementation Stack</div>
+          <h2 class="section-title">GTSRB Dataset &amp; Preprocessing Pipeline</h2>
+          <p class="section-desc">
+            The German Traffic Sign Recognition Benchmark provides diverse real-world lighting, blur, rotation, and occlusion—ideal for training resilient CNN classifiers.
+          </p>
+        </div>
+
+        <div class="dataset-top">
+          <div class="card reveal">
+            <h3 style="font-family:var(--font-display);margin:0 0 8px;">Dataset Overview</h3>
+            <p>
+              Each sample encodes rich discriminative visual signals that the CNN learns end-to-end without manual feature engineering:
+            </p>
+            <div class="dataset-stats">
+              <div class="mini-stat"><strong>50,000+</strong><span>Labeled training &amp; test images</span></div>
+              <div class="mini-stat"><strong>43 Classes</strong><span>Distinct traffic sign categories</span></div>
+              <div class="mini-stat"><strong>32 × 32</strong><span>Standardized pixel dimensions</span></div>
+              <div class="mini-stat"><strong>0 – 1 Scale</strong><span>Normalized float pixel range</span></div>
+            </div>
+            <h4 style="font-family:var(--font-display);margin:20px 0 6px;font-size:0.96rem;">Key Visual Features</h4>
+            <div class="feature-chips">
+              <div class="feature-chip"><span style="color:#dc2626">●</span> Color of sign</div>
+              <div class="feature-chip"><span style="color:#1d4ed8">▲</span> Shape (triangle, circle, octagon)</div>
+              <div class="feature-chip"><span style="color:#d97706">◆</span> Symbols or speed numbers</div>
+              <div class="feature-chip"><span style="color:#059669">■</span> Ground-truth class label</div>
+            </div>
+          </div>
+
+          <div class="card reveal">
+            <div class="gallery-toolbar">
+              <div>
+                <h3 style="font-family:var(--font-display);margin:0;font-size:1.1rem;">Representative Sign Categories</h3>
+                <span style="font-size:0.78rem;color:var(--muted);">Click any sign to load it into the Interactive Lab</span>
+              </div>
+              <div class="filter-group" role="tablist" aria-label="Filter traffic signs">
+                <button class="filter-btn active" data-filter="all" type="button">All</button>
+                <button class="filter-btn" data-filter="prohibitory" type="button">Prohibitory</button>
+                <button class="filter-btn" data-filter="warning" type="button">Warning</button>
+                <button class="filter-btn" data-filter="mandatory" type="button">Mandatory</button>
+              </div>
+            </div>
+            <div class="sign-grid" id="signGallery"></div>
+          </div>
+        </div>
+
+        <!-- 4-Step Preprocessing Pipeline -->
+        <div class="pipeline-steps reveal">
+          <div class="pipe-step">
+            <div class="pipe-step-num">Step 01</div>
+            <h4>Image Resizing</h4>
+            <p>Every variable-resolution road sign crop is resized to uniform square dimensions for batch CNN input.</p>
+            <span class="pipe-badge">Target: 32 × 32 px</span>
+          </div>
+          <div class="pipe-step">
+            <div class="pipe-step-num">Step 02</div>
+            <h4>Normalization</h4>
+            <p>Raw 8-bit pixel intensities (0–255) are scaled down to stabilize gradients and speed up convergence.</p>
+            <span class="pipe-badge">Range: 0.0 – 1.0</span>
+          </div>
+          <div class="pipe-step">
+            <div class="pipe-step-num">Step 03</div>
+            <h4>Data Augmentation</h4>
+            <p>Synthetic variations simulate camera angles, weather haze, distance, and motion artifacts.</p>
+            <span class="pipe-badge">Rotate · Zoom · Noise · Shift</span>
+          </div>
+          <div class="pipe-step">
+            <div class="pipe-step-num">Step 04</div>
+            <h4>Train-Test Split</h4>
+            <p>Partitioned into dedicated training and unseen test sets for unbiased generalization evaluation.</p>
+            <span class="pipe-badge">Unseen Validation</span>
+          </div>
+        </div>
+
+        <!-- Tools & Tech Stack (Exact Section 5.1 Table) -->
+        <div class="stack-grid reveal">
+          <div class="stack-card"><strong>Python</strong><span>Core Programming Language</span></div>
+          <div class="stack-card"><strong>TensorFlow / Keras</strong><span>CNN Building &amp; Training</span></div>
+          <div class="stack-card"><strong>OpenCV</strong><span>Image Handling &amp; Preprocessing</span></div>
+          <div class="stack-card"><strong>Colab / Jupyter</strong><span>Development Environment</span></div>
+          <div class="stack-card"><strong>NumPy &amp; Pandas</strong><span>Array &amp; Data Manipulation</span></div>
+          <div class="stack-card"><strong>Matplotlib</strong><span>Accuracy &amp; Loss Graphs</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 4: CNN Model Architecture Explorer -->
+    <section class="section section-dark" id="architecture">
+      <div class="container">
+        <div class="section-header reveal">
+          <div class="section-tag">04 · Methodology &amp; Model Design</div>
+          <h2 class="section-title">Interactive CNN Architecture Explorer</h2>
+          <p class="section-desc">
+            Select any stage in the pipeline below to inspect how raw 32×32 RGB images are transformed into class probabilities across 43 traffic sign categories.
+          </p>
+        </div>
+
+        <div class="arch-layout reveal">
+          <div class="layer-flow" id="layerFlow" role="listbox" aria-label="CNN Architecture Layers"></div>
+
+          <aside class="inspector-card" aria-live="polite">
+            <div class="inspector-kicker" id="inspKicker">Stage 01 · Input Layer</div>
+            <h3 id="inspTitle">Normalized Input Tensor</h3>
+            <p id="inspDesc"></p>
+            <div class="inspector-meta">
+              <div class="inspector-stat"><span>Role</span><strong id="inspRole">Data Entry</strong></div>
+              <div class="inspector-stat"><span>Activation / Op</span><strong id="inspAct">Scale [0, 1]</strong></div>
+            </div>
+            <pre class="code-block"><code id="inspCode"></code></pre>
+            <div class="code-note">
+              Illustrative Keras representation of the CNN design components described in Sections 4.1–4.2 and 7 of the report.
+            </div>
+          </aside>
+        </div>
+
+        <div class="training-strip reveal">
+          <div class="train-pill"><span>Optimizer</span><strong>Adam</strong></div>
+          <div class="train-pill"><span>Loss Function</span><strong>Categorical Crossentropy</strong></div>
+          <div class="train-pill"><span>Batch Size</span><strong>32</strong></div>
+          <div class="train-pill"><span>Training Epochs</span><strong>15</strong></div>
+          <div class="train-pill"><span>Activations</span><strong>ReLU + Softmax</strong></div>
+          <div class="train-pill accent"><span>Test Accuracy</span><strong>94% Achieved</strong></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 5: Interactive Vision & Preprocessing Lab -->
+    <section class="section" id="lab">
+      <div class="container">
+        <div class="section-header reveal">
+          <div class="section-tag">05 · Interactive Vision Lab</div>
+          <h2 class="section-title">Experience Preprocessing &amp; Model Behavior Live</h2>
+          <p class="section-desc">
+            Explore how resizing to 32×32, normalization, rotation, zoom, noise, brightness, and blur affect a sign image—or upload your own traffic sign photo from disk.
+          </p>
+        </div>
+
+        <div class="lab-shell reveal">
+          <div class="lab-topbar">
+            <div class="lab-tabs" role="tablist">
+              <button class="lab-tab active" data-tab="preprocess" type="button">Preprocessing &amp; Augmentation</button>
+              <button class="lab-tab" data-tab="classifier" type="button">Simulated Softmax Walkthrough</button>
+            </div>
+            <span class="sim-disclaimer">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+              Browser Simulation · Illustrative Demo (No live Python/TF server)
+            </span>
+          </div>
+
+          <!-- Tab 1: Preprocessing Canvas -->
+          <div class="lab-panel active" id="tab-preprocess">
+            <div class="lab-grid">
+              <div>
+                <div class="canvas-pair">
+                  <div class="canvas-box">
+                    <div class="canvas-box-head">
+                      <strong>Source / Augmented</strong>
+                      <span id="origMeta">256 × 256 px</span>
+                    </div>
+                    <div class="canvas-stage">
+                      <canvas id="canvasOriginal" width="256" height="256" aria-label="Augmented traffic sign preview"></canvas>
+                    </div>
+                  </div>
+                  <div class="canvas-box">
+                    <div class="canvas-box-head">
+                      <strong>CNN Input Tensor</strong>
+                      <span>32 × 32 × 3</span>
+                    </div>
+                    <div class="canvas-stage">
+                      <canvas id="canvasProcessed" width="32" height="32" aria-label="32 by 32 resized and normalized CNN input preview"></canvas>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="tensor-readout">
+                  <div class="tensor-cell"><span>Mean R (0–1)</span><strong id="tMeanR">0.00</strong></div>
+                  <div class="tensor-cell"><span>Mean G (0–1)</span><strong id="tMeanG">0.00</strong></div>
+                  <div class="tensor-cell"><span>Mean B (0–1)</span><strong id="tMeanB">0.00</strong></div>
+                  <div class="tensor-cell"><span>Luma (0–1)</span><strong id="tLuma">0.00</strong></div>
+                </div>
+
+                <div class="risk-banner" id="riskBanner">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" style="flex-shrink:0;margin-top:2px" aria-hidden="true"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+                  <div id="riskText"><strong>Good visibility:</strong> High contrast and balanced lighting help CNN filters cleanly isolate shape and symbol edges.</div>
+                </div>
+              </div>
+
+              <div>
+                <div style="font-size:0.8rem;font-weight:600;color:var(--ink-secondary);margin-bottom:8px;">Choose a Sample Sign:</div>
+                <div class="sign-picker-row" id="labSignPicker"></div>
+
+                <div class="upload-row">
+                  <span>Or test preprocessing with your own photo:</span>
+                  <label class="upload-label">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+                    Upload Image
+                    <input type="file" id="uploadImage" accept="image/*" />
+                  </label>
+                </div>
+
+                <div class="preset-row">
+                  <button class="preset-chip" data-preset="clean" type="button">Clear Daylight</button>
+                  <button class="preset-chip" data-preset="dark" type="button">Low Light Dusk</button>
+                  <button class="preset-chip" data-preset="blur" type="button">Motion Blur</button>
+                  <button class="preset-chip" data-preset="rotated" type="button">Rotated Angle</button>
+                  <button class="preset-chip" data-preset="random" type="button">Random Augment</button>
+                </div>
+
+                <div class="sliders-grid">
+                  <div class="slider-row">
+                    <label for="sRotate">Rotation <output id="oRotate">0°</output></label>
+                    <input type="range" id="sRotate" min="-25" max="25" value="0" />
+                  </div>
+                  <div class="slider-row">
+                    <label for="sZoom">Zoom <output id="oZoom">1.00×</output></label>
+                    <input type="range" id="sZoom" min="0.8" max="1.3" step="0.02" value="1" />
+                  </div>
+                  <div class="slider-row">
+                    <label for="sBright">Brightness / Lighting <output id="oBright">1.00×</output></label>
+                    <input type="range" id="sBright" min="0.35" max="1.55" step="0.05" value="1" />
+                  </div>
+                  <div class="slider-row">
+                    <label for="sBlur">Blur <output id="oBlur">0.0 px</output></label>
+                    <input type="range" id="sBlur" min="0" max="4" step="0.2" value="0" />
+                  </div>
+                  <div class="slider-row">
+                    <label for="sNoise">Sensor Noise <output id="oNoise">0%</output></label>
+                    <input type="range" id="sNoise" min="0" max="35" step="1" value="0" />
+                  </div>
+                  <div class="slider-row">
+                    <label for="sShift">Horizontal Shift <output id="oShift">0 px</output></label>
+                    <input type="range" id="sShift" min="-20" max="20" step="1" value="0" />
+                  </div>
+                </div>
+
+                <label class="checkbox-row">
+                  <input type="checkbox" id="toggleGrid" />
+                  Overlay 32×32 pixel grid lines on processed tensor preview
+                </label>
+              </div>
+            </div>
+          </div>
+
+          <!-- Tab 2: Simulated Softmax Classifier Walkthrough -->
+          <div class="lab-panel" id="tab-classifier">
+            <div class="sim-layout">
+              <div class="sim-preview-card">
+                <span class="pill pill-blue">Illustrative Softmax Output</span>
+                <div class="sim-sign-stage" id="simSignStage"></div>
+                <div style="font-family:var(--font-display);font-weight:700;font-size:1.1rem;" id="simSelectedName">STOP Sign</div>
+                <div style="font-size:0.8rem;color:var(--muted);margin-bottom:10px;">Select sign &amp; environmental condition to inspect report findings</div>
+                <div class="sign-picker-row" style="justify-content:center;margin-bottom:12px;" id="simSignPicker"></div>
+                <div class="cond-group" role="group" aria-label="Lighting condition">
+                  <button class="cond-btn active" data-cond="clear" type="button">Clear Light</button>
+                  <button class="cond-btn" data-cond="dim" type="button">Poor Lighting</button>
+                  <button class="cond-btn" data-cond="blur" type="button">Blur &amp; Angle</button>
+                </div>
+              </div>
+
+              <div>
+                <h3 style="font-family:var(--font-display);margin:0 0 6px;font-size:1.25rem;">Simulated Class Probability Distribution</h3>
+                <p style="font-size:0.88rem;color:var(--muted);margin:0 0 14px;">
+                  Visualizes the report's core observation: high confidence on distinct signs like <strong>Stop</strong>, <strong>Speed Limit</strong>, and <strong>No Entry</strong> in clear daylight, with minor confusion across similar color patterns when lighting degrades.
+                </p>
+                <div class="softmax-bars" id="softmaxBars"></div>
+                <div class="risk-banner" id="simInsight" style="margin-top:18px;"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 6: Results & Discussion -->
+    <section class="section section-alt" id="results">
+      <div class="container">
+        <div class="section-header reveal">
+          <div class="section-tag">06 · Results &amp; Discussion</div>
+          <h2 class="section-title">94% Test Accuracy with Steady Convergence</h2>
+          <p class="section-desc">
+            Strong generalization across 43 real-world classes, outperforming traditional handcrafted feature pipelines and baseline neural networks.
+          </p>
+        </div>
+
+        <div class="results-grid">
+          <div class="card reveal">
+            <div class="chart-header">
+              <div>
+                <h3 id="chartTitle">Illustrative Training &amp; Validation Accuracy (15 Epochs)</h3>
+                <div class="chart-subtitle">Illustrative curve reflecting report findings (steady loss decrease &amp; 94% final test accuracy); exact per-epoch logs were not listed in the PDF.</div>
+              </div>
+              <div class="filter-group" role="tablist">
+                <button class="filter-btn active" data-chart="accuracy" type="button">Accuracy</button>
+                <button class="filter-btn" data-chart="loss" type="button">Loss</button>
+              </div>
+            </div>
+            <div class="chart-svg-wrap" id="trainingChart"></div>
+            <div class="chart-legend" id="chartLegend"></div>
+          </div>
+
+          <div class="headline-result-card reveal">
+            <div>
+              <span class="pill" style="background:rgba(74,222,128,0.16);color:#4ade80;border-color:rgba(74,222,128,0.3);">Reported Test Result</span>
+              <div class="donut-wrap">
+                <svg class="donut" viewBox="0 0 120 120" aria-label="94 percent test accuracy ring">
+                  <circle cx="60" cy="60" r="48" fill="none" stroke="rgba(255,255,255,0.12)" stroke-width="12" />
+                  <circle cx="60" cy="60" r="48" fill="none" stroke="#4ade80" stroke-width="12" stroke-linecap="round"
+                    stroke-dasharray="301.59" stroke-dashoffset="18.1" transform="rotate(-90 60 60)" />
+                  <text x="60" y="66" text-anchor="middle" fill="#ffffff" font-family="Space Grotesk, sans-serif" font-size="26" font-weight="700">94%</text>
+                </svg>
+                <div>
+                  <h3>Strong Generalization</h3>
+                  <p>Evaluated on unseen GTSRB test images across 43 traffic sign classes.</p>
+                </div>
+              </div>
+              <ul class="result-bullets">
+                <li><span class="dot-ok"></span><span>Accurate classification for <strong>Stop</strong>, <strong>Speed Limit</strong>, and <strong>No Entry</strong> signs.</span></li>
+                <li><span class="dot-ok"></span><span>Loss steadily decreased across epochs, indicating solid learning without severe overfitting.</span></li>
+                <li><span class="dot-warn"></span><span>Minor misclassifications occurred under poor lighting or among signs with similar color patterns.</span></li>
+              </ul>
+            </div>
+            <div class="metrics-pills">
+              <span class="pill" style="background:rgba(255,255,255,0.08);color:#e2e8f0;border-color:rgba(255,255,255,0.14);">Accuracy</span>
+              <span class="pill" style="background:rgba(255,255,255,0.08);color:#e2e8f0;border-color:rgba(255,255,255,0.14);">Loss</span>
+              <span class="pill" style="background:rgba(255,255,255,0.08);color:#e2e8f0;border-color:rgba(255,255,255,0.14);">Precision</span>
+              <span class="pill" style="background:rgba(255,255,255,0.08);color:#e2e8f0;border-color:rgba(255,255,255,0.14);">Recall</span>
+              <span class="pill" style="background:rgba(255,255,255,0.08);color:#e2e8f0;border-color:rgba(255,255,255,0.14);">Confusion Matrix</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Performance Comparison Table (Qualitative, accurate to Section 6.2) -->
+        <div class="card reveal">
+          <div style="margin-bottom:14px;">
+            <h3 style="font-family:var(--font-display);margin:0 0 4px;">Performance Comparison (Section 6.2 Summary)</h3>
+            <p style="font-size:0.86rem;color:var(--muted);">Qualitative comparison reported between baseline methods and our proposed CNN model.</p>
+          </div>
+          <div class="table-wrap">
+            <table class="compare-table">
+              <thead>
+                <tr>
+                  <th>Approach</th>
+                  <th>Feature Extraction</th>
+                  <th>Lighting &amp; Angle Robustness</th>
+                  <th>Observed Accuracy</th>
+                  <th>Real-Time Suitability</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Traditional ML (HOG / Edge Detection)</td>
+                  <td>Manual / Handcrafted</td>
+                  <td>Low — sensitive to illumination &amp; angle</td>
+                  <td>Lower (baseline)</td>
+                  <td>Limited on unseen scenarios</td>
+                </tr>
+                <tr>
+                  <td>Basic Neural Network</td>
+                  <td>Flattened pixel inputs</td>
+                  <td>Moderate — lacks spatial hierarchy</td>
+                  <td>Moderate</td>
+                  <td>Slower spatial convergence</td>
+                </tr>
+                <tr class="ours">
+                  <td>Proposed CNN (GTSRB)</td>
+                  <td>Automatic via Conv2D + Pooling</td>
+                  <td>Strong — augmented &amp; regularized</td>
+                  <td>94% on test dataset</td>
+                  <td>High &amp; scalable</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 7: Hyperparameter Tuning & Optimization -->
+    <section class="section" id="tuning">
+      <div class="container">
+        <div class="section-header reveal">
+          <div class="section-tag">07 · Hyperparameter Tuning &amp; Optimization</div>
+          <h2 class="section-title">Tuning Settings That Drive Accuracy &amp; Stability</h2>
+          <p class="section-desc">
+            Click any of the eight core hyperparameters from Section 7 to explore tested options, recommended values, and optimization trade-offs.
+          </p>
+        </div>
+
+        <div class="tuning-layout reveal">
+          <div class="hp-grid" id="hpGrid"></div>
+
+          <div class="hp-detail-panel" aria-live="polite">
+            <div>
+              <span class="pill pill-blue" id="hpTag">Recommended Setting</span>
+              <h3 id="hpDetailTitle" style="margin-top:10px;">Learning Rate</h3>
+              <p id="hpDetailDesc" style="color:var(--ink-secondary);font-size:0.93rem;"></p>
+              <ul class="hp-detail-list" id="hpDetailList"></ul>
+            </div>
+
+            <div class="config-switcher">
+              <div class="config-switcher-head">Compare Training Profiles</div>
+              <div class="config-btns">
+                <button class="cfg-btn active" data-cfg="baseline" type="button">Report Run (15 Ep)</button>
+                <button class="cfg-btn" data-cfg="tuned" type="button">Recommended Tuned</button>
+                <button class="cfg-btn" data-cfg="fast" type="button">Fast Exploration</button>
+              </div>
+              <p class="cfg-summary" id="cfgSummary"></p>
+            </div>
+          </div>
+        </div>
+
+        <div class="methods-grid reveal">
+          <article class="method-card">
+            <span class="pill">Method 01</span>
+            <h4>Grid Search</h4>
+            <p>Exhaustively evaluates every possible combination of hyperparameters. Slow, yet thorough for small datasets.</p>
+            <ul>
+              <li><code>LR = 0.01, Batch = 32</code></li>
+              <li><code>LR = 0.001, Batch = 64</code></li>
+              <li><code>LR = 0.0001, Batch = 128</code></li>
+            </ul>
+          </article>
+
+          <article class="method-card recommended">
+            <span class="pill pill-blue">Best for GTSRB</span>
+            <h4>Random Search</h4>
+            <p>Randomly samples hyperparameter combinations—much faster than Grid Search and effective for CNN architectures.</p>
+            <ul>
+              <li>Example: <code>LR = 0.001, Batch = 64, Dropout = 0.4</code></li>
+              <li>Ideal balance for medium-sized datasets</li>
+            </ul>
+          </article>
+
+          <article class="method-card">
+            <span class="pill pill-green">Highest Accuracy</span>
+            <h4>Bayesian Optimization</h4>
+            <p>Uses probabilistic modeling to intelligently pick the next most promising hyperparameter configuration.</p>
+            <ul>
+              <li>Tools: <strong>Keras Tuner</strong>, <strong>Optuna</strong>, <strong>HyperOpt</strong></li>
+              <li>Most efficient for maximizing final accuracy</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 8: Conclusion & Future Work -->
+    <section class="section section-alt" id="future">
+      <div class="container">
+        <div class="section-header reveal">
+          <div class="section-tag">08 · Conclusion &amp; Future Roadmap</div>
+          <h2 class="section-title">From Lab Classifier to Edge-Ready Driver Assistance</h2>
+          <p class="section-desc">
+            Key takeaways and nine planned enhancements to evolve the CNN classifier into a real-world intelligent transportation system.
+          </p>
+        </div>
+
+        <div class="conclusion-banner reveal">
+          <div>
+            <h3>Conclusion</h3>
+            <p>
+              The Traffic Sign Recognition System successfully demonstrates how Convolutional Neural Networks accurately identify and classify 43 traffic sign categories directly from GTSRB images. By combining proper <strong>32×32 resizing</strong>, <strong>normalization</strong>, <strong>data augmentation</strong>, and <strong>hyperparameter tuning</strong>, the model reaches <strong>94% test accuracy</strong> with strong generalization.
+            </p>
+            <p>
+              The approach proves efficient, scalable, and suitable for real-time driver assistance and autonomous vehicle pipelines when paired with optimized edge inference hardware.
+            </p>
+            <div class="keyword-list">
+              <span class="pill pill-green">TFLite &amp; ONNX Ready</span>
+              <span class="pill pill-blue">Raspberry Pi</span>
+              <span class="pill pill-blue">Nvidia Jetson Nano</span>
+              <span class="pill pill-amber">OpenCV Live Video</span>
+            </div>
+          </div>
+          <div class="edge-photo-wrap">
+            <img src="assets/edge-hardware.jpg" alt="Compact automotive camera module connected to an embedded edge AI development board" />
+            <div class="edge-photo-caption">
+              <span>Edge Vision Concept</span>
+              <span>Raspberry Pi · Jetson Nano</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="future-grid reveal">
+          <div class="future-card"><span class="future-num">01</span><h4>Real-Time Detection Integration</h4><p>Adopt YOLOv8, EfficientDet, or MobileNet for high-FPS live video stream detection.</p></div>
+          <div class="future-card"><span class="future-num">02</span><h4>Traffic Light Recognition</h4><p>Extend classification to recognize red, yellow, and green traffic signals alongside road signs.</p></div>
+          <div class="future-card"><span class="future-num">03</span><h4>Night-Time &amp; Weather Handling</h4><p>Apply image enhancement and night-mode datasets for fog, rain, low-light, and shadow robustness.</p></div>
+          <div class="future-card"><span class="future-num">04</span><h4>Edge Device Deployment</h4><p>Optimize for Raspberry Pi, Nvidia Jetson Nano, and mobile using TensorFlow Lite or ONNX.</p></div>
+          <div class="future-card"><span class="future-num">05</span><h4>Multilingual Voice Alerts</h4><p>Deliver spoken driver cues such as “Speed Limit 40 Ahead” or “Turn Left.”</p></div>
+          <div class="future-card"><span class="future-num">06</span><h4>3D Sign Recognition</h4><p>Recognize signs reliably across varying angles, viewing distances, and partial occlusions.</p></div>
+          <div class="future-card"><span class="future-num">07</span><h4>Improved Dataset Collection</h4><p>Expand with Indian road signs, rural/urban environments, and diverse camera qualities.</p></div>
+          <div class="future-card"><span class="future-num">08</span><h4>Adversarial Attack Resistance</h4><p>Strengthen resilience against blurred frames, partial visibility, and manipulated signs.</p></div>
+          <div class="future-card"><span class="future-num">09</span><h4>GPS &amp; Navigation Integration</h4><p>Fuse live map and route data with sign recognition for context-aware driving decisions.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 9: Team, Guide & Academic Credentials -->
+    <section class="section" id="team">
+      <div class="container">
+        <div class="section-header reveal">
+          <div class="section-tag">09 · Project Team &amp; Credits</div>
+          <h2 class="section-title">Noida Institute of Engineering and Technology (NIET)</h2>
+          <p class="section-desc">
+            Department of Computer Science &amp; Engineering (Artificial Intelligence) · B.Tech Semester V – Section B · Academic Session 2025–26 · Submitted November 2025.
+          </p>
+        </div>
+
+        <div class="team-grid reveal">
+          <div class="member-card card-hover">
+            <div class="avatar a1" aria-hidden="true">HS</div>
+            <div class="member-info">
+              <h4>Harshita Singh</h4>
+              <div class="member-roll">2301331520080</div>
+              <div class="member-sec">Section: CSE-AI–V–B</div>
+            </div>
+          </div>
+
+          <div class="member-card card-hover">
+            <div class="avatar a2" aria-hidden="true">KM</div>
+            <div class="member-info">
+              <h4>Krishna Mishra</h4>
+              <div class="member-roll">2301331520100</div>
+              <div class="member-sec">Section: CSE-AI–V–B</div>
+            </div>
+          </div>
+
+          <div class="member-card card-hover">
+            <div class="avatar a3" aria-hidden="true">GP</div>
+            <div class="member-info">
+              <h4>Garvit Pathak</h4>
+              <div class="member-roll">2301331520071</div>
+              <div class="member-sec">Section: CSE-AI–V–B</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="guide-ack-grid reveal">
+          <div class="member-card">
+            <div class="avatar guide" aria-hidden="true">KG</div>
+            <div class="member-info">
+              <span class="pill pill-blue" style="margin-bottom:6px;display:inline-block;">Faculty Guide</span>
+              <h4>Dr. Kumod Kumar Gupta</h4>
+              <div class="member-sec" style="color:var(--ink-secondary);font-weight:500;">Assistant Professor</div>
+              <div class="member-sec">Department of Computer Science &amp; Engineering (AI), NIET</div>
+            </div>
+          </div>
+
+          <div class="card">
+            <h4 style="font-family:var(--font-display);margin:0;">Acknowledgment</h4>
+            <blockquote class="ack-quote">
+              “We would like to express our sincere gratitude to our respected guide, Dr. Kumod Kumar Gupta, for their valuable guidance, encouragement, and continuous support throughout the completion of our project. We are also thankful to the Department of Computer Science and Engineering (AI) and Noida Institute of Engineering and Technology for giving us this opportunity.”
+            </blockquote>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 10: References -->
+    <section class="section section-alt" id="references">
+      <div class="container">
+        <div class="section-header reveal" style="margin-bottom:24px;">
+          <div class="section-tag">10 · References</div>
+          <h2 class="section-title">Citations &amp; Resources</h2>
+          <p class="section-desc">Switch between IEEE and APA citation styles or copy any entry with one click.</p>
+        </div>
+
+        <div class="ref-toolbar reveal">
+          <div class="filter-group" role="tablist" aria-label="Citation format">
+            <button class="filter-btn active" data-ref="ieee" type="button">IEEE Format</button>
+            <button class="filter-btn" data-ref="apa" type="button">APA Format</button>
+          </div>
+          <button class="btn btn-outline" id="copyAllRefs" type="button" style="padding:8px 14px;font-size:0.82rem;">Copy All Citations</button>
+        </div>
+
+        <div class="ref-list reveal" id="refList"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="brand">
+          <svg class="brand-mark" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+            <polygon points="12.5,3 27.5,3 37,12.5 37,27.5 27.5,37 12.5,37 3,27.5 3,12.5" fill="#DC2626" stroke="#FFFFFF" stroke-width="2.2" />
+            <circle cx="20" cy="20" r="5" fill="#FFFFFF" />
+          </svg>
+          <div class="brand-text">
+            <span class="brand-title">Traffic Sign Recognition System Using CNN</span>
+            <span class="brand-sub">NIET Greater Noida · Deep Learning (CSE-AI-V) · 2025–26</span>
+          </div>
+        </div>
+        <div class="footer-links">
+          <a href="#overview">Overview</a>
+          <a href="#pipeline">Dataset</a>
+          <a href="#architecture">Architecture</a>
+          <a href="#lab">Interactive Lab</a>
+          <a href="#results">Results</a>
+          <a href="#team">Team</a>
+          <a href="#top">Back to Top ↑</a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>Harshita Singh · Krishna Mishra · Garvit Pathak — Guided by Dr. Kumod Kumar Gupta</span>
+        <span>Submitted November 2025 · Built as an interactive web showcase of the project report</span>
+      </div>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite">Copied to clipboard</div>
+
+  <script src="app.js"></script>
+</body>
+</html>
